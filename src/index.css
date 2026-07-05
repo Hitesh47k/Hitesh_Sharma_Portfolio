@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-background: var(--bg);
+  --color-surface: var(--surface);
+  --color-text-main: var(--text);
+  --color-glass-border: var(--glass-border);
+}
+
+@layer base {
+  :root {
+    --bg: #F8FAFC;
+    --surface: rgba(255, 255, 255, 0.7);
+    --primary: #2563EB;
+    --secondary: #7C3AED;
+    --accent: #06B6D4;
+    --text: #0F172A;
+    --glass-border: rgba(0, 0, 0, 0.08);
+  }
+
+  .dark {
+    --bg: #0B1120;
+    --surface: rgba(30, 41, 59, 0.5);
+    --primary: #3B82F6;
+    --secondary: #7C3AED;
+    --accent: #22D3EE;
+    --text: #F8FAFC;
+    --glass-border: rgba(255, 255, 255, 0.08);
+  }
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3, h4, h5, h6, .display-font {
+  font-family: var(--font-display);
+}
+
+.glass-panel {
+  background: var(--surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+}
+
+.mesh-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  z-index: 0;
+  opacity: 0.7;
+}
+
+.blob-1 {
+  top: -10%;
+  left: 5%;
+  width: 40vw;
+  height: 40vw;
+  min-width: 300px;
+  min-height: 300px;
+  background: rgba(59, 130, 246, 0.15);
+}
+
+.blob-2 {
+  bottom: -5%;
+  right: 5%;
+  width: 35vw;
+  height: 35vw;
+  min-width: 250px;
+  min-height: 250px;
+  background: rgba(34, 211, 238, 0.1);
+}
+
+.blob-3 {
+  top: 30%;
+  right: 20%;
+  width: 30vw;
+  height: 30vw;
+  min-width: 200px;
+  min-height: 200px;
+  background: rgba(124, 58, 237, 0.1);
+}
+
+@layer utilities {
+  .btn-animate {
+    @apply transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_4px_20px_rgba(37,99,235,0.2)] active:scale-[0.97];
+  }
+  
+  .card-hover {
+    @apply transition-all duration-500 hover:-translate-y-[4px] hover:scale-[1.01] hover:shadow-[0_10px_30px_rgba(0,0,0,0.1)] dark:hover:shadow-[0_10px_30px_rgba(255,255,255,0.05)];
+  }
+
+  .floating-btn {
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .form-input-animate {
+    @apply transition-all duration-300 focus:-translate-y-[2px] focus:shadow-[0_4px_15px_rgba(37,99,235,0.15)];
+  }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
